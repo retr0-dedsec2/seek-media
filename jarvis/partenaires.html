@@ -97,74 +97,81 @@
   .moi p:last-child { margin: 0; }
   footer { color: var(--doux); font-size: 13px; text-align: center; margin-top: 40px; }
 </style>
+<link rel="stylesheet" href="anim.css">
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
+<div class="halo" aria-hidden="true"></div>
 <main>
-  <p class="etape">Jarvis · pour les agences web</p>
-  <h1>Un essai gratuit pour un de vos clients artisans. <em>Vous gardez la relation.</em></h1>
-  <p class="intro">Vos clients artisans reçoivent des demandes de devis et y répondent tard, le soir, entre deux chantiers. Pendant trois semaines, je prépare pour l'un d'eux une réponse à chaque demande. Vous le présentez, je m'occupe de l'essai, vous avez les chiffres à la fin.</p>
-  <a class="bouton" href="https://ig.me/m/gabing.ai">Proposer un client pour l'essai</a>
-  <p class="petit">Réponse en message privé, par moi, Gabin, sous 24 h en semaine. Pas de prix, pas de commission : on en parle seulement si l'essai a servi.</p>
+  <header class="entete">
+  <canvas id="grille" class="grille" aria-hidden="true"></canvas>
+  <p class="etape" data-reveal>Jarvis · pour les agences web</p>
+  <h1 data-split data-reveal style="--delay:80ms">Un essai gratuit pour un de vos clients artisans. <em>Vous gardez la relation.</em></h1>
+  <p class="intro" data-reveal style="--delay:260ms">Vos clients artisans reçoivent des demandes de devis et y répondent tard, le soir, entre deux chantiers. Pendant trois semaines, je prépare pour l'un d'eux une réponse à chaque demande. Vous le présentez, je m'occupe de l'essai, vous avez les chiffres à la fin.</p>
+  <a class="bouton" data-reveal style="--delay:380ms" href="https://ig.me/m/gabing.ai"><span class="mag-inner">Proposer un client pour l'essai</span></a>
+  <p class="petit" data-reveal style="--delay:460ms">Réponse en message privé, par moi, Gabin, sous 24 h en semaine. Pas de prix, pas de commission : on en parle seulement si l'essai a servi.</p>
+  </header>
 
-  <h2>Ce que <em>votre client</em> reçoit</h2>
-  <ul class="liste">
-    <li>
+  <h2 data-split data-reveal>Ce que <em>votre client</em> reçoit</h2>
+  <ul class="liste" data-reveal>
+    <li data-reveal style="--delay:0ms">
       <strong>Chaque matin, un récapitulatif de ses demandes de devis.</strong>
       <span>Pour chacune : ce que veut le particulier, ce qui manque pour chiffrer, et une réponse prête à relire et à envoyer.</span>
     </li>
-    <li>
+    <li data-reveal style="--delay:90ms">
       <strong>Ses règles à lui, pas les miennes.</strong>
       <span>S'il n'a pas besoin de photos pour un canapé ou une toiture, l'assistant n'en redemande pas. Il ne donne jamais de prix ni de date : c'est l'artisan qui chiffre.</span>
     </li>
-    <li>
+    <li data-reveal style="--delay:180ms">
       <strong>À la fin, des chiffres simples.</strong>
       <span>Demandes reçues, réponses préparées, temps entre la demande et la réponse. Vous pouvez les montrer à vos autres clients.</span>
     </li>
   </ul>
 
-  <h2>Ce que ça <em>vous demande</em></h2>
-  <ul class="liste">
-    <li>
+  <h2 data-split data-reveal>Ce que ça <em>vous demande</em></h2>
+  <ul class="liste" data-reveal>
+    <li data-reveal style="--delay:0ms">
       <strong>Un client qui reçoit plus de demandes qu'il n'a le temps d'y répondre.</strong>
       <span>En dessous de trois demandes par semaine, l'essai ne lui apprendra rien, et je préfère vous le dire.</span>
     </li>
-    <li>
+    <li data-reveal style="--delay:90ms">
       <strong>Une présentation de votre part.</strong>
       <span>Vous lui transmettez cette page ou vous me mettez en copie d'un message. Je n'écris jamais à vos clients sans vous.</span>
     </li>
-    <li>
+    <li data-reveal style="--delay:180ms">
       <strong>Quinze minutes de son temps au départ.</strong>
       <span>Six questions sur sa façon de répondre, puis une règle de transfert dans sa boîte mail vers une adresse dédiée. Pas de mot de passe, pas d'accès à sa boîte.</span>
     </li>
   </ul>
 
-  <h2>Les <em>garanties</em></h2>
-  <ul class="liste">
-    <li>
+  <h2 data-split data-reveal>Les <em>garanties</em></h2>
+  <ul class="liste" data-reveal>
+    <li data-reveal style="--delay:0ms">
       <strong>Rien ne part sans l'artisan.</strong>
       <span>L'assistant prépare, l'artisan relit et envoie. Je n'écris jamais directement à ses clients.</span>
     </li>
-    <li>
+    <li data-reveal style="--delay:90ms">
       <strong>Un accord écrit sur les données avant la première demande.</strong>
       <span>Signé par un adulte responsable de mon côté : ce qui est lu, par quoi, combien de temps c'est gardé, et la suppression à la fin de l'essai.</span>
     </li>
-    <li>
+    <li data-reveal style="--delay:180ms">
       <strong>Vous gardez la relation et la décision.</strong>
       <span>Si l'essai a servi, c'est avec vous qu'on parle de la suite : installation chez d'autres clients, ou rien.</span>
     </li>
   </ul>
 
-  <h2>Qui <em>je suis</em></h2>
-  <div class="moi">
+  <h2 data-split data-reveal>Qui <em>je suis</em></h2>
+  <div class="moi" data-reveal>
     <p>Je m'appelle Gabin et je construis Jarvis, un assistant IA pour les artisans et les petites entreprises, depuis le Gard. Pour tout contrat ou paiement, un adulte responsable est le prestataire.</p>
     <p>Je n'ai pas encore de client installé : cet essai sert à en trouver les premiers, avec des agences qui connaissent déjà leurs artisans. Je vous montre une démonstration sur données fictives avant toute décision.</p>
   </div>
 
-  <h2>Vous avez <em>un client en tête ?</em></h2>
-  <a class="bouton" href="https://ig.me/m/gabing.ai">M'écrire en deux lignes</a>
+  <h2 data-split data-reveal>Vous avez <em>un client en tête ?</em></h2>
+  <a class="bouton" data-reveal href="https://ig.me/m/gabing.ai"><span class="mag-inner">M'écrire en deux lignes</span></a>
   <p class="petit">Son métier et sa commune suffisent pour commencer.</p>
 
-  <footer>Jarvis · @gabing.ai · <a href="./">La page pour les artisans</a></footer>
+  <footer data-reveal>Jarvis · @gabing.ai · <a href="./">La page pour les artisans</a></footer>
 </main>
+<script src="anim.js" defer></script>
 </body>
 </html>

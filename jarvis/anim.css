@@ -1,0 +1,45 @@
+/* Couche d'animation des pages Jarvis (29/11/2026), inspirée du fichier de référence
+   « site-professionnel.html » : apparition au défilement, titres découpés, barre de
+   progression, halo flottant, boutons magnétiques, grille de points. Tout est coupé
+   quand l'utilisateur demande moins d'animations. */
+:root { --ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* Apparition au défilement */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .9s var(--ease); transition-delay: var(--delay, 0ms); }
+[data-reveal].in { opacity: 1; transform: none; }
+
+/* Titres découpés : chaque lettre monte depuis sa ligne */
+[data-split] .word { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: bottom; padding-bottom: .1em; margin-bottom: -.1em; }
+[data-split] .char { display: inline-block; transform: translateY(110%); opacity: 0; transition: transform .7s var(--ease), opacity .4s ease; transition-delay: calc(var(--i) * 18ms); }
+[data-split].in .char { transform: none; opacity: 1; }
+
+/* Barre de progression de lecture */
+#progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--violet); transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
+
+/* Halo qui dérive lentement derrière le haut de page */
+.halo { position: fixed; top: -20vh; left: -10vw; width: 60vw; height: 60vw; max-width: 720px; max-height: 720px; border-radius: 50%; background: radial-gradient(closest-side, rgba(183,156,255,.22), transparent 70%); filter: blur(10px); pointer-events: none; z-index: 0; animation: floatGlow 18s ease-in-out infinite alternate; }
+@keyframes floatGlow { to { transform: translate(14vw, 10vh) scale(1.12); } }
+
+/* Grille de points derrière le titre */
+.grille { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .9; pointer-events: none; }
+.entete { position: relative; }
+.entete > *:not(.grille) { position: relative; z-index: 1; }
+
+/* Boutons : voile qui monte au survol, et léger aimant */
+.bouton { position: relative; overflow: hidden; transition: transform .25s var(--ease); will-change: transform; }
+.bouton::before { content: ''; position: absolute; inset: 0; background: #fff; opacity: .14; transform: translateY(101%); transition: transform .5s var(--ease); }
+.bouton:hover::before { transform: translateY(0); }
+.bouton .mag-inner { display: inline-block; position: relative; z-index: 1; transition: transform .25s var(--ease); }
+
+/* Cartes : relief discret au survol */
+ul.liste li { transition: transform .5s var(--ease), border-color .4s; }
+ul.liste li:hover { transform: translateY(-3px); border-color: var(--violet); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-split] .char { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .halo { animation: none; }
+  .bouton::before, ul.liste li { transition: none; }
+}
+
+/* Le contenu passe devant le halo */
+main { position: relative; z-index: 1; }
